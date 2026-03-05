@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gustavo Gómez Bonilla — IA & Data Science</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --negro: #050810;
+  --azul-noche: #080d1a;
+  --azul: #0a1628;
+  --acento: #00d4ff;
+  --acento2: #7c3aed;
+  --oro: #f59e0b;
+  --texto: #e2e8f0;
+  --muted: #64748b;
+  --card: rgba(255,255,255,0.03);
+  --borde: rgba(0,212,255,0.12);
+  --verde: #10b981;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--negro);
+  color: var(--texto);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CURSOR PERSONALIZADO */
+.cursor {
+  width: 8px; height: 8px;
+  background: var(--acento);
+  border-radius: 50%;
+  position: fixed; pointer-events: none; z-index: 9999;
+  transition: transform 0.1s;
+  box-shadow: 0 0 12px var(--acento);
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(0,212,255,0.4);
+  border-radius: 50%;
+  position: fixed; pointer-events: none; z-index: 9998;
+  transition: all 0.15s ease;
+}
+
+/* FONDO ANIMADO */
+.bg-grid {
+  position: fixed; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+.bg-orb {
+  position: fixed; border-radius: 50%;
+  filter: blur(100px); pointer-events: none; z-index: 0;
+}
+.orb1 {
+  width: 600px; height: 600px;
+  background: rgba(0,212,255,0.06);
+  top: -200px; right: -100px;
+  animation: float1 12s ease-in-out infinite;
+}
+.orb2 {
+  width: 500px; height: 500px;
+  background: rgba(124,58,237,0.07);
+  bottom: 0; left: -100px;
+  animation: float2 15s ease-in-out infinite;
+}
+.orb3 {
+  width: 300px; height: 300px;
+  background: rgba(245,158,11,0.05);
+  top: 50%; left: 40%;
+  animation: float3 10s ease-in-out infinite;
+}
+@keyframes float1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-40px,40px)} }
+@keyframes float2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(40px,-40px)} }
+@keyframes float3 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-20px,30px)} }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 20px 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(5,8,16,0.7);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0,212,255,0.06);
+}
+.nav-logo {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 1.2rem; font-weight: 700;
+  letter-spacing: -0.5px;
+}
+.nav-logo span { color: var(--acento); }
+.nav-links {
+  display: flex; gap: 36px; list-style: none;
+}
+.nav-links a {
+  color: var(--muted); text-decoration: none;
+  font-size: 0.85rem; font-weight: 500; letter-spacing: 0.3px;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--acento); }
+.nav-cta {
+  padding: 10px 22px;
+  background: transparent;
+  border: 1px solid var(--acento);
+  border-radius: 6px;
+  color: var(--acento);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem; font-weight: 600;
+  cursor: none; transition: all 0.25s;
+  letter-spacing: 0.3px;
+}
+.nav-cta:hover {
+  background: var(--acento);
+  color: var(--negro);
+  box-shadow: 0 0 20px rgba(0,212,255,0.3);
+}
+
+/* SECCIONES */
+section { position: relative; z-index: 1; }
+
+/* ===== HERO ===== */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 120px 60px 80px;
+  max-width: 1300px; margin: 0 auto;
+}
+.hero-content { max-width: 720px; }
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(0,212,255,0.07);
+  border: 1px solid rgba(0,212,255,0.2);
+  border-radius: 100px; padding: 6px 16px;
+  font-size: 0.72rem; font-weight: 600;
+  color: var(--acento); letter-spacing: 1.5px;
+  text-transform: uppercase; margin-bottom: 32px;
+  animation: fadeUp 0.8s ease both;
+}
+.tag-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--acento);
+  animation: pulse 1.5s ease-in-out infinite;
+  box-shadow: 0 0 8px var(--acento);
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.8)} }
+
+h1.hero-title {
+  font-family: 'Clash Display', sans-serif;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.0;
+  letter-spacing: -3px;
+  margin-bottom: 24px;
+  animation: fadeUp 0.8s 0.1s ease both;
+}
+.hero-title .name {
+  display: block;
+  background: linear-gradient(135deg, #fff 30%, var(--acento) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-title .role {
+  display: block;
+  background: linear-gradient(135deg, var(--acento) 0%, var(--acento2) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  font-size: 75%;
+}
+
+.hero-desc {
+  font-size: 1.05rem; line-height: 1.8;
+  color: var(--muted); max-width: 580px;
+  margin-bottom: 44px;
+  animation: fadeUp 0.8s 0.2s ease both;
+  font-weight: 300;
+}
+.hero-desc strong { color: var(--texto); font-weight: 500; }
+
+.hero-actions {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+.btn-primary {
+  padding: 15px 32px;
+  background: var(--acento);
+  color: var(--negro);
+  border: none; border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem; font-weight: 700;
+  cursor: none; transition: all 0.25s;
+  letter-spacing: -0.2px;
+  position: relative; overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, transparent, rgba(255,255,255,0.2));
+  opacity: 0; transition: opacity 0.25s;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0,212,255,0.35);
+}
+.btn-primary:hover::after { opacity: 1; }
+.btn-outline {
+  padding: 15px 32px;
+  background: transparent;
+  color: var(--texto);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem; font-weight: 500;
+  cursor: none; transition: all 0.25s;
+}
+.btn-outline:hover {
+  border-color: rgba(0,212,255,0.4);
+  background: rgba(0,212,255,0.04);
+}
+
+/* STATS HERO */
+.hero-stats {
+  display: flex; gap: 48px; margin-top: 60px;
+  padding-top: 48px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  animation: fadeUp 0.8s 0.4s ease both;
+  flex-wrap: wrap;
+}
+.hstat { }
+.hstat-n {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 2.5rem; font-weight: 700;
+  letter-spacing: -2px;
+  background: linear-gradient(135deg, var(--acento), var(--acento2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+.hstat-l {
+  font-size: 0.72rem; color: var(--muted);
+  margin-top: 6px; letter-spacing: 0.5px;
+  text-transform: uppercase; font-weight: 500;
+}
+
+/* HERO VISUAL */
+.hero-visual {
+  position: absolute; right: 60px; top: 50%;
+  transform: translateY(-50%);
+  width: 420px;
+  animation: fadeUp 1s 0.3s ease both;
+}
+.code-card {
+  background: rgba(10,22,40,0.9);
+  border: 1px solid rgba(0,212,255,0.15);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 40px rgba(0,212,255,0.05);
+}
+.code-header {
+  padding: 14px 18px;
+  background: rgba(0,212,255,0.04);
+  border-bottom: 1px solid rgba(0,212,255,0.08);
+  display: flex; align-items: center; gap: 8px;
+}
+.dot-r { width:10px;height:10px;border-radius:50%;background:#ff5f57; }
+.dot-y { width:10px;height:10px;border-radius:50%;background:#febc2e; }
+.dot-g { width:10px;height:10px;border-radius:50%;background:#28c840; }
+.code-fname {
+  font-family: 'DM Sans', monospace;
+  font-size: 0.72rem; color: var(--muted);
+  margin-left: 8px;
+}
+.code-body {
+  padding: 24px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.78rem; line-height: 2;
+}
+.c-comment { color: #4a5a7a; }
+.c-keyword { color: #7c3aed; }
+.c-func { color: var(--acento); }
+.c-string { color: #10b981; }
+.c-num { color: var(--oro); }
+.c-var { color: #e2e8f0; }
+.blink { animation: blink-c 1s step-end infinite; }
+@keyframes blink-c { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* FLOATING BADGES */
+.f-badge {
+  position: absolute;
+  background: rgba(10,22,40,0.95);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 0.75rem; font-weight: 600;
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  white-space: nowrap;
+}
+.f-badge-1 { bottom: -20px; left: -40px; animation: float-b1 4s ease-in-out infinite; }
+.f-badge-2 { top: -20px; right: -30px; animation: float-b2 5s ease-in-out infinite; }
+@keyframes float-b1 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+@keyframes float-b2 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(10px)} }
+.badge-icon { font-size: 1.2rem; }
+.badge-val { font-size: 1rem; font-weight: 700; color: var(--acento); display:block; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(30px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* ===== SERVICIOS ===== */
+#servicios {
+  padding: 120px 60px;
+  max-width: 1300px; margin: 0 auto;
+}
+.section-label {
+  font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--acento); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-label::before {
+  content: '';
+  width: 32px; height: 1px;
+  background: var(--acento);
+}
+h2.section-title {
+  font-family: 'Clash Display', sans-serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700; letter-spacing: -2px;
+  margin-bottom: 16px; line-height: 1.1;
+}
+.section-sub {
+  color: var(--muted); font-size: 1rem;
+  max-width: 500px; line-height: 1.7;
+  margin-bottom: 64px; font-weight: 300;
+}
+
+.servicios-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.servicio-card {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 20px;
+  padding: 36px 32px;
+  position: relative; overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  cursor: none;
+}
+.servicio-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at top left, rgba(0,212,255,0.06), transparent 60%);
+  opacity: 0; transition: opacity 0.35s;
+}
+.servicio-card:hover {
+  border-color: rgba(0,212,255,0.25);
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.4), 0 0 40px rgba(0,212,255,0.06);
+}
+.servicio-card:hover::before { opacity: 1; }
+.serv-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 24px;
+  background: rgba(0,212,255,0.08);
+  border: 1px solid rgba(0,212,255,0.15);
+}
+.serv-icon.purple { background:rgba(124,58,237,0.1); border-color:rgba(124,58,237,0.2); }
+.serv-icon.gold { background:rgba(245,158,11,0.1); border-color:rgba(245,158,11,0.2); }
+.serv-icon.green { background:rgba(16,185,129,0.1); border-color:rgba(16,185,129,0.2); }
+.serv-icon.red { background:rgba(239,68,68,0.1); border-color:rgba(239,68,68,0.2); }
+.serv-icon.teal { background:rgba(20,184,166,0.1); border-color:rgba(20,184,166,0.2); }
+
+h3.serv-title {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 1.15rem; font-weight: 600;
+  letter-spacing: -0.5px; margin-bottom: 12px;
+}
+.serv-desc {
+  font-size: 0.85rem; color: var(--muted);
+  line-height: 1.7; margin-bottom: 24px; font-weight: 300;
+}
+.serv-precio {
+  display: flex; align-items: baseline; gap: 6px;
+}
+.precio-desde { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+.precio-val {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 1.4rem; font-weight: 700;
+  color: var(--acento); letter-spacing: -0.5px;
+}
+.precio-unit { font-size: 0.72rem; color: var(--muted); }
+.serv-tag {
+  position: absolute; top: 20px; right: 20px;
+  background: rgba(245,158,11,0.12);
+  border: 1px solid rgba(245,158,11,0.25);
+  border-radius: 100px; padding: 4px 10px;
+  font-size: 0.62rem; font-weight: 700;
+  color: var(--oro); letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* ===== SKILLS ===== */
+#skills {
+  padding: 120px 60px;
+  background: linear-gradient(180deg, transparent, rgba(0,212,255,0.02), transparent);
+}
+.skills-inner { max-width: 1300px; margin: 0 auto; }
+.skills-layout {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+}
+.skill-bars { display: flex; flex-direction: column; gap: 20px; }
+.skill-bar-item { }
+.skill-bar-top {
+  display: flex; justify-content: space-between;
+  margin-bottom: 10px;
+}
+.skill-bar-name { font-size: 0.82rem; font-weight: 500; }
+.skill-bar-pct {
+  font-size: 0.75rem; color: var(--acento);
+  font-family: 'Clash Display', sans-serif; font-weight: 600;
+}
+.skill-bar-track {
+  height: 4px; background: rgba(255,255,255,0.06);
+  border-radius: 100px; overflow: hidden;
+}
+.skill-bar-fill {
+  height: 100%; border-radius: 100px;
+  background: linear-gradient(90deg, var(--acento), var(--acento2));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 1.2s cubic-bezier(0.16,1,0.3,1);
+}
+.skill-bar-fill.animated { transform: scaleX(1); }
+
+/* TECH STACK GRID */
+.tech-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+}
+.tech-chip {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px; padding: 14px 12px;
+  text-align: center; font-size: 0.72rem;
+  color: var(--muted); font-weight: 500;
+  transition: all 0.2s; cursor: none;
+}
+.tech-chip:hover {
+  border-color: rgba(0,212,255,0.25);
+  color: var(--texto);
+  background: rgba(0,212,255,0.04);
+  transform: translateY(-2px);
+}
+.tech-chip .tc-icon { font-size: 1.4rem; display: block; margin-bottom: 8px; }
+
+/* ===== EXPERIENCIA ===== */
+#experiencia {
+  padding: 120px 60px;
+  max-width: 1300px; margin: 0 auto;
+}
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before {
+  content: '';
+  position: absolute; left: 0; top: 8px; bottom: 8px;
+  width: 1px; background: linear-gradient(180deg, var(--acento), var(--acento2), transparent);
+}
+.tl-item {
+  position: relative; margin-bottom: 48px;
+  padding-left: 40px;
+}
+.tl-dot {
+  position: absolute; left: -38px; top: 8px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--acento);
+  box-shadow: 0 0 12px rgba(0,212,255,0.5);
+  border: 2px solid var(--negro);
+}
+.tl-dot.purple { background: var(--acento2); box-shadow:0 0 12px rgba(124,58,237,0.5); }
+.tl-date {
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--acento); margin-bottom: 10px;
+}
+.tl-company {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 1.2rem; font-weight: 600; letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+.tl-role {
+  font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; font-weight: 300;
+}
+.tl-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.tl-bullets li {
+  font-size: 0.85rem; color: var(--muted); line-height: 1.6;
+  display: flex; gap: 10px; font-weight: 300;
+}
+.tl-bullets li::before {
+  content: '→'; color: var(--acento); flex-shrink: 0; font-weight: 600;
+}
+
+/* ===== GOBIERNO ===== */
+#gobierno {
+  padding: 120px 60px;
+  background: rgba(0,212,255,0.015);
+  border-top: 1px solid rgba(0,212,255,0.06);
+  border-bottom: 1px solid rgba(0,212,255,0.06);
+}
+.gobierno-inner { max-width: 1300px; margin: 0 auto; }
+.gobierno-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 64px;
+}
+.gov-card {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 20px; padding: 32px;
+  position: relative; overflow: hidden;
+  transition: all 0.3s;
+}
+.gov-card:hover {
+  border-color: rgba(0,212,255,0.2);
+  transform: translateY(-4px);
+}
+.gov-card-accent {
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--acento), var(--acento2));
+}
+.gov-num {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 3rem; font-weight: 700; letter-spacing: -3px;
+  color: var(--acento); opacity: 0.3; line-height: 1;
+  margin-bottom: 16px;
+}
+h4.gov-title {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 1.1rem; font-weight: 600;
+  letter-spacing: -0.5px; margin-bottom: 10px;
+}
+.gov-desc {
+  font-size: 0.83rem; color: var(--muted);
+  line-height: 1.7; font-weight: 300;
+}
+.gov-badge {
+  display: inline-block; margin-top: 16px;
+  background: rgba(0,212,255,0.08);
+  border: 1px solid rgba(0,212,255,0.2);
+  border-radius: 100px; padding: 4px 12px;
+  font-size: 0.65rem; font-weight: 700;
+  color: var(--acento); letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ===== DISCAPACIDAD VENTAJA ===== */
+#inclusion {
+  padding: 100px 60px;
+  max-width: 1300px; margin: 0 auto;
+}
+.inclusion-box {
+  background: linear-gradient(135deg,
+    rgba(0,212,255,0.05),
+    rgba(124,58,237,0.05));
+  border: 1px solid rgba(0,212,255,0.15);
+  border-radius: 28px; padding: 64px;
+  position: relative; overflow: hidden;
+}
+.inclusion-box::before {
+  content: '';
+  position: absolute; top: -60px; right: -60px;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: rgba(0,212,255,0.06);
+  filter: blur(60px);
+}
+.inclusion-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 48px; align-items: start; margin-top: 48px;
+}
+.inc-item {
+  display: flex; gap: 20px; align-items: flex-start;
+}
+.inc-icon {
+  width: 48px; height: 48px; flex-shrink: 0;
+  border-radius: 12px;
+  background: rgba(0,212,255,0.08);
+  border: 1px solid rgba(0,212,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+}
+.inc-title { font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; }
+.inc-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.7; font-weight: 300; }
+.inc-amount {
+  font-family: 'Clash Display', sans-serif;
+  color: var(--acento); font-weight: 700; font-size: 0.95rem;
+}
+
+/* ===== CONTACTO ===== */
+#contacto {
+  padding: 120px 60px;
+  max-width: 800px; margin: 0 auto; text-align: center;
+}
+.contacto-card {
+  background: var(--card);
+  border: 1px solid rgba(0,212,255,0.1);
+  border-radius: 28px; padding: 64px;
+  position: relative; overflow: hidden;
+}
+.contacto-card::before {
+  content: '';
+  position: absolute; bottom: -100px; left: 50%;
+  transform: translateX(-50%);
+  width: 400px; height: 400px; border-radius: 50%;
+  background: rgba(0,212,255,0.04);
+  filter: blur(80px);
+}
+.contact-links {
+  display: flex; gap: 16px; justify-content: center;
+  flex-wrap: wrap; margin-top: 40px;
+}
+.contact-link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 24px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  color: var(--texto); text-decoration: none;
+  font-size: 0.85rem; font-weight: 500;
+  transition: all 0.25s; cursor: none;
+}
+.contact-link:hover {
+  border-color: rgba(0,212,255,0.3);
+  background: rgba(0,212,255,0.05);
+  transform: translateY(-2px);
+}
+.contact-link .cl-icon { font-size: 1.1rem; }
+.cl-label { font-size: 0.7rem; color: var(--muted); display: block; }
+.cl-val { font-size: 0.85rem; font-weight: 600; }
+
+/* FOOTER */
+footer {
+  padding: 32px 60px;
+  border-top: 1px solid rgba(255,255,255,0.04);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.75rem; color: var(--muted);
+  position: relative; z-index: 1;
+}
+
+/* RESPONSIVE */
+@media(max-width:1100px) {
+  .hero-visual { display: none; }
+  .servicios-grid { grid-template-columns: 1fr 1fr; }
+  .skills-layout { grid-template-columns: 1fr; gap: 48px; }
+  .gobierno-grid { grid-template-columns: 1fr; }
+  .inclusion-grid { grid-template-columns: 1fr; }
+}
+@media(max-width:700px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  #hero, #servicios, #skills .skills-inner, #experiencia,
+  #gobierno .gobierno-inner, #inclusion, #contacto, footer {
+    padding-left: 24px; padding-right: 24px;
+  }
+  .servicios-grid { grid-template-columns: 1fr; }
+  .tech-grid { grid-template-columns: repeat(3,1fr); }
+  .inclusion-box { padding: 32px 24px; }
+  .contacto-card { padding: 40px 24px; }
+  .hero-stats { gap: 32px; }
+  h1.hero-title { letter-spacing: -2px; }
+}
+
+/* SCROLL ANIMATIONS */
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="bg-grid"></div>
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+<div class="bg-orb orb3"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Gustavo<span>.</span>AI</div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#skills">Habilidades</a></li>
+    <li><a href="#experiencia">Experiencia</a></li>
+    <li><a href="#gobierno">Gobierno</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">
+    Contrátame →
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span class="tag-dot"></span>
+      Disponible para proyectos · Bogotá, Colombia
+    </div>
+    <h1 class="hero-title">
+      <span class="name">Gustavo Gómez</span>
+      <span class="role">IA & Data Science</span>
+    </h1>
+    <p class="hero-desc">
+      <strong>Ingeniero de Sistemas · Especialista en Inteligencia Artificial.</strong>
+      Transformo datos en decisiones. Construyo sistemas predictivos, dashboards de alto impacto
+      y soluciones de IA para empresas y entidades del gobierno colombiano.
+      14 años de experiencia. Trabajo 100% remoto.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('servicios').scrollIntoView({behavior:'smooth'})">
+        Ver mis servicios
+      </button>
+      <button class="btn-outline" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">
+        Escribir por WhatsApp
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat">
+        <div class="hstat-n">14+</div>
+        <div class="hstat-l">Años de experiencia</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-n">50+</div>
+        <div class="hstat-l">Proyectos entregados</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-n">5</div>
+        <div class="hstat-l">Años en el gobierno</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-n">IA</div>
+        <div class="hstat-l">Especialización 2025</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CODE VISUAL -->
+  <div class="hero-visual">
+    <div class="code-card">
+      <div class="code-header">
+        <div class="dot-r"></div>
+        <div class="dot-y"></div>
+        <div class="dot-g"></div>
+        <span class="code-fname">modelo_predictivo.py</span>
+      </div>
+      <div class="code-body">
+        <div><span class="c-comment"># Modelo IA — Gustavo Gómez</span></div>
+        <div><span class="c-keyword">import</span> <span class="c-var">pandas</span> <span class="c-keyword">as</span> <span class="c-var">pd</span></div>
+        <div><span class="c-keyword">from</span> <span class="c-var">sklearn</span> <span class="c-keyword">import</span> <span class="c-func">RandomForest</span></div>
+        <div>&nbsp;</div>
+        <div><span class="c-comment"># Carga y limpieza de datos</span></div>
+        <div><span class="c-var">df</span> = <span class="c-func">pd.read_csv</span>(<span class="c-string">'datos.csv'</span>)</div>
+        <div><span class="c-var">df</span> = <span class="c-func">limpiar</span>(<span class="c-var">df</span>)</div>
+        <div>&nbsp;</div>
+        <div><span class="c-comment"># Modelo predictivo</span></div>
+        <div><span class="c-var">modelo</span> = <span class="c-func">RandomForest</span>(</div>
+        <div>&nbsp;&nbsp;<span class="c-var">n_estimators</span>=<span class="c-num">100</span>,</div>
+        <div>&nbsp;&nbsp;<span class="c-var">accuracy</span>=<span class="c-num">0.97</span></div>
+        <div>)</div>
+        <div><span class="c-var">modelo</span>.<span class="c-func">fit</span>(<span class="c-var">X_train</span>, <span class="c-var">y</span>)</div>
+        <div><span class="c-comment"># ✅ Precisión: 97.3%<span class="blink">|</span></span></div>
+      </div>
+    </div>
+    <div class="f-badge f-badge-1">
+      <span class="badge-icon">📊</span>
+      <div>
+        <span class="badge-val">Power BI</span>
+        <span style="font-size:0.68rem;color:var(--muted)">Dashboard entregado</span>
+      </div>
+    </div>
+    <div class="f-badge f-badge-2">
+      <span class="badge-icon">🤖</span>
+      <div>
+        <span class="badge-val">TensorFlow</span>
+        <span style="font-size:0.68rem;color:var(--muted)">Modelo en producción</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="section-label reveal">Servicios</div>
+  <h2 class="section-title reveal">Lo que puedo hacer<br>por tu empresa</h2>
+  <p class="section-sub reveal">Soluciones de IA y datos a medida. Trabajo remoto, entrega puntual, resultados reales.</p>
+
+  <div class="servicios-grid">
+
+    <div class="servicio-card reveal reveal-delay-1">
+      <div class="serv-tag">🔥 MÁS SOLICITADO</div>
+      <div class="serv-icon">📊</div>
+      <h3 class="serv-title">Dashboard Power BI / Tableau</h3>
+      <p class="serv-desc">Visualización profesional de tus datos empresariales. KPIs en tiempo real, filtros interactivos y reportes automáticos. Incluye conexión a tu base de datos.</p>
+      <div class="serv-precio">
+        <span class="precio-desde">Desde</span>
+        <span class="precio-val">$3.5M</span>
+        <span class="precio-unit">COP / proyecto</span>
+      </div>
+    </div>
+
+    <div class="servicio-card reveal reveal-delay-2">
+      <div class="serv-icon purple">🤖</div>
+      <h3 class="serv-title">Modelo de IA Predictiva</h3>
+      <p class="serv-desc">Modelos de Machine Learning para predecir ventas, detectar fraude, clasificar clientes o anticipar riesgos. Python + scikit-learn + TensorFlow.</p>
+      <div class="serv-precio">
+        <span class="precio-desde">Desde</span>
+        <span class="precio-val">$8M</span>
+        <span class="precio-unit">COP / proyecto</span>
+      </div>
+    </div>
+
+    <div class="servicio-card reveal reveal-delay-3">
+      <div class="serv-icon gold">🗄️</div>
+      <h3 class="serv-title">Gestión y Análisis de Datos</h3>
+      <p class="serv-desc">Limpieza, transformación y análisis de grandes volúmenes de datos. PostgreSQL, Oracle, MongoDB. ETL y pipelines de datos automatizados.</p>
+      <div class="serv-precio">
+        <span class="precio-desde">Desde</span>
+        <span class="precio-val">$4M</span>
+        <span class="precio-unit">COP / proyecto</span>
+      </div>
+    </div>
+
+    <div class="servicio-card reveal reveal-delay-1">
+      <div class="serv-icon green">☁️</div>
+      <h3 class="serv-title">Consultoría Cloud & Big Data</h3>
+      <p class="serv-desc">Diseño e implementación de arquitecturas en GCP, Azure y AWS. SageMaker, BigQuery, DataBricks. Soluciones escalables para grandes volúmenes.</p>
+      <div class="serv-precio">
+        <span class="precio-desde">Desde</span>
+        <span class="precio-val">$5M</span>
+        <span class="precio-unit">COP / mes</span>
+      </div>
+    </div>
+
+    <div class="servicio-card reveal reveal-delay-2">
+      <div class="serv-icon red">📱</div>
+      <h3 class="serv-title">Apps Móviles con IA</h3>
+      <p class="serv-desc">Desarrollo de aplicaciones Android (Kotlin) y multiplataforma (Flutter). Integración de modelos IA, APIs REST y bases de datos en la nube.</p>
+      <div class="serv-precio">
+        <span class="precio-desde">Desde</span>
+        <span class="precio-val">$10M</span>
+        <span class="precio-unit">COP / app</span>
+      </div>
+    </div>
+
+    <div class="servicio-card reveal reveal-delay-3">
+      <div class="serv-icon teal">🏛️</div>
+      <h3 class="serv-title">Consultoría Gobierno (SECOP)</h3>
+      <p class="serv-desc">Asesoría para contratos con entidades públicas colombianas. Conozco el sistema por dentro: SuperSalud, MinSalud, hospitales públicos, defensa.</p>
+      <div class="serv-precio">
+        <span class="precio-desde">Desde</span>
+        <span class="precio-val">$6M</span>
+        <span class="precio-unit">COP / mes</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="skills-inner">
+    <div class="section-label reveal">Habilidades técnicas</div>
+    <h2 class="section-title reveal">Stack tecnológico<br>de nivel senior</h2>
+
+    <div class="skills-layout">
+      <div>
+        <div class="skill-bars">
+          <div class="skill-bar-item reveal">
+            <div class="skill-bar-top">
+              <span class="skill-bar-name">Python · IA & Machine Learning</span>
+              <span class="skill-bar-pct">97%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-w="0.97"></div>
+            </div>
+          </div>
+          <div class="skill-bar-item reveal reveal-delay-1">
+            <div class="skill-bar-top">
+              <span class="skill-bar-name">Power BI · Tableau · Dashboards</span>
+              <span class="skill-bar-pct">95%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-w="0.95"></div>
+            </div>
+          </div>
+          <div class="skill-bar-item reveal reveal-delay-2">
+            <div class="skill-bar-top">
+              <span class="skill-bar-name">PostgreSQL · Oracle · MongoDB</span>
+              <span class="skill-bar-pct">93%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-w="0.93"></div>
+            </div>
+          </div>
+          <div class="skill-bar-item reveal reveal-delay-3">
+            <div class="skill-bar-top">
+              <span class="skill-bar-name">TensorFlow · Keras · scikit-learn</span>
+              <span class="skill-bar-pct">90%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-w="0.90"></div>
+            </div>
+          </div>
+          <div class="skill-bar-item reveal reveal-delay-4">
+            <div class="skill-bar-top">
+              <span class="skill-bar-name">GCP · Azure · AWS SageMaker</span>
+              <span class="skill-bar-pct">88%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-w="0.88"></div>
+            </div>
+          </div>
+          <div class="skill-bar-item reveal reveal-delay-5">
+            <div class="skill-bar-top">
+              <span class="skill-bar-name">Flutter · Kotlin · Android</span>
+              <span class="skill-bar-pct">85%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-w="0.85"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="tech-grid reveal">
+          <div class="tech-chip"><span class="tc-icon">🐍</span>Python</div>
+          <div class="tech-chip"><span class="tc-icon">🧠</span>TensorFlow</div>
+          <div class="tech-chip"><span class="tc-icon">📊</span>Power BI</div>
+          <div class="tech-chip"><span class="tc-icon">📈</span>Tableau</div>
+          <div class="tech-chip"><span class="tc-icon">🐘</span>PostgreSQL</div>
+          <div class="tech-chip"><span class="tc-icon">🔮</span>Oracle</div>
+          <div class="tech-chip"><span class="tc-icon">☁️</span>GCP</div>
+          <div class="tech-chip"><span class="tc-icon">⚡</span>Azure</div>
+          <div class="tech-chip"><span class="tc-icon">🌿</span>MongoDB</div>
+          <div class="tech-chip"><span class="tc-icon">🤖</span>Keras</div>
+          <div class="tech-chip"><span class="tc-icon">📱</span>Flutter</div>
+          <div class="tech-chip"><span class="tc-icon">☕</span>Java</div>
+          <div class="tech-chip"><span class="tc-icon">🔷</span>Kotlin</div>
+          <div class="tech-chip"><span class="tc-icon">🌐</span>JavaScript</div>
+          <div class="tech-chip"><span class="tc-icon">🔬</span>scikit-learn</div>
+          <div class="tech-chip"><span class="tc-icon">🚀</span>AWS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCIA -->
+<section id="experiencia">
+  <div class="section-label reveal">Trayectoria profesional</div>
+  <h2 class="section-title reveal">14 años construyendo<br>soluciones reales</h2>
+  <p class="section-sub reveal">Experiencia en gobierno, startup, empresa privada y freelance.</p>
+
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-date">ene 2020 — nov 2025 · 5 años</div>
+      <div class="tl-company">Superintendencia Nacional de Salud</div>
+      <div class="tl-role">Profesional Especializado — Dirección de Innovación y Desarrollo</div>
+      <ul class="tl-bullets">
+        <li>Liderazgo en proyectos de innovación tecnológica y transformación digital a nivel nacional</li>
+        <li>Diseño, desarrollo y mantenimiento de sistemas de información en salud</li>
+        <li>Gestión de datos, interoperabilidad y calidad de información del sector salud</li>
+        <li>Implementación de políticas y buenas prácticas en TI para entidad reguladora</li>
+      </ul>
+    </div>
+
+    <div class="tl-item reveal reveal-delay-1">
+      <div class="tl-dot purple"></div>
+      <div class="tl-date">2016 — Actualidad</div>
+      <div class="tl-company">Freelance · Consultor Independiente</div>
+      <div class="tl-role">Desarrollador de Software · Consultor IA & Datos</div>
+      <ul class="tl-bullets">
+        <li>+50 proyectos entregados para empresas en Colombia y Latinoamérica</li>
+        <li>Desarrollo de sistemas web, apps móviles y modelos de Machine Learning</li>
+        <li>Dashboards de Business Intelligence para toma de decisiones ejecutivas</li>
+      </ul>
+    </div>
+
+    <div class="tl-item reveal reveal-delay-2">
+      <div class="tl-dot"></div>
+      <div class="tl-date">ene 2018 — dic 2019</div>
+      <div class="tl-company">Ingenierios Proyectar SAS</div>
+      <div class="tl-role">Asesor Informático</div>
+      <ul class="tl-bullets">
+        <li>Asesoría tecnológica y gestión de infraestructura de TI</li>
+        <li>Implementación de soluciones de software a medida para clientes empresariales</li>
+      </ul>
+    </div>
+
+    <div class="tl-item reveal reveal-delay-3">
+      <div class="tl-dot purple"></div>
+      <div class="tl-date">ene 2015 — dic 2016</div>
+      <div class="tl-company">Centro de Relevo</div>
+      <div class="tl-role">Líder de Soporte Técnico</div>
+      <ul class="tl-bullets">
+        <li>Liderazgo de equipo de soporte para entidad de servicios a personas sordas</li>
+        <li>Gestión de plataformas de comunicación y tecnologías de accesibilidad</li>
+      </ul>
+    </div>
+
+    <div class="tl-item reveal reveal-delay-4">
+      <div class="tl-dot"></div>
+      <div class="tl-date">ene 2011 — dic 2014</div>
+      <div class="tl-company">Importadora Megaequipos · Colsin SAS</div>
+      <div class="tl-role">Ingeniero de Sistemas · Analista Desarrollador</div>
+      <ul class="tl-bullets">
+        <li>Desarrollo de sistemas ERP y de gestión empresarial</li>
+        <li>Análisis de requerimientos, diseño de bases de datos y desarrollo full-stack</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- GOBIERNO -->
+<section id="gobierno">
+  <div class="gobierno-inner">
+    <div class="section-label reveal">Contratos con el estado</div>
+    <h2 class="section-title reveal">Conozco el gobierno<br>colombiano por dentro</h2>
+    <p class="section-sub reveal">5 años en SuperSalud me dieron el conocimiento, los contactos y la credibilidad para ayudarte a ganar contratos públicos.</p>
+
+    <div class="gobierno-grid">
+      <div class="gov-card reveal">
+        <div class="gov-card-accent"></div>
+        <div class="gov-num">01</div>
+        <h4 class="gov-title">Registro y navegación en SECOP II</h4>
+        <p class="gov-desc">Te guío paso a paso para registrarte como proveedor del Estado, configurar tu perfil y encontrar contratos activos en tu área.</p>
+        <span class="gov-badge">Asesoría incluida</span>
+      </div>
+
+      <div class="gov-card reveal reveal-delay-1">
+        <div class="gov-card-accent"></div>
+        <div class="gov-num">02</div>
+        <h4 class="gov-title">Sector salud: MinSalud, INS, ADRES, hospitales</h4>
+        <p class="gov-desc">Conozco las necesidades reales de datos e IA en el sector salud del gobierno. Sé exactamente qué buscan y cómo presentar propuestas ganadoras.</p>
+        <span class="gov-badge">Especialidad clave</span>
+      </div>
+
+      <div class="gov-card reveal reveal-delay-2">
+        <div class="gov-card-accent"></div>
+        <div class="gov-num">03</div>
+        <h4 class="gov-title">Contratos MinDefensa & seguridad</h4>
+        <p class="gov-desc">Análisis de oportunidades en el plan de modernización 2025–2030: software de IA, ciberdefensa, sistemas C2, antidrones y vigilancia digital.</p>
+        <span class="gov-badge">Alto potencial</span>
+      </div>
+
+      <div class="gov-card reveal reveal-delay-3">
+        <div class="gov-card-accent"></div>
+        <div class="gov-num">04</div>
+        <h4 class="gov-title">Ventaja por discapacidad (Ley 361)</h4>
+        <p class="gov-desc">Las entidades que me contratan pueden deducir hasta el 200% en impuestos. Eso me convierte en una opción preferida sobre competidores sin esta ventaja legal.</p>
+        <span class="gov-badge">Ventaja competitiva real</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INCLUSION -->
+<section id="inclusion">
+  <div class="inclusion-box reveal">
+    <div class="section-label" style="justify-content:flex-start;">Diversidad & Ventajas</div>
+    <h2 class="section-title" style="margin-bottom:8px;">Ser sordo es mi<br>ventaja competitiva</h2>
+    <p style="color:var(--muted);font-size:0.95rem;max-width:550px;line-height:1.7;font-weight:300;">
+      La ley colombiana protege y premia la contratación de personas con discapacidad. Eso me convierte en una opción estratégica para tus proyectos.
+    </p>
+    <div class="inclusion-grid">
+      <div class="inc-item">
+        <div class="inc-icon">💰</div>
+        <div>
+          <div class="inc-title">Fondo Emprender SENA</div>
+          <div class="inc-desc">Capital semilla sin reembolso disponible: <span class="inc-amount">hasta $50M COP</span> para proyectos tecnológicos.</div>
+        </div>
+      </div>
+      <div class="inc-item">
+        <div class="inc-icon">📋</div>
+        <div>
+          <div class="inc-title">Deducción 200% (Ley 361/97)</div>
+          <div class="inc-desc">Empresas que me contratan pueden deducir el doble de lo pagado en renta. Eso me da preferencia sobre otros proveedores.</div>
+        </div>
+      </div>
+      <div class="inc-item">
+        <div class="inc-icon">🚀</div>
+        <div>
+          <div class="inc-title">iNNpulsa Colombia</div>
+          <div class="inc-desc">Convocatorias exclusivas para emprendedores con discapacidad con capital semilla y mentoría especializada.</div>
+        </div>
+      </div>
+      <div class="inc-item">
+        <div class="inc-icon">🌐</div>
+        <div>
+          <div class="inc-title">Trabajo 100% remoto y escrito</div>
+          <div class="inc-desc">Todo mi trabajo se entrega digitalmente: código, dashboards, modelos, reportes. Sin barreras de comunicación.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contacto-card reveal">
+    <div class="section-label" style="justify-content:center;">Contacto</div>
+    <h2 class="section-title" style="font-size:2.5rem;">¿Tienes un proyecto?<br>Hablemos.</h2>
+    <p style="color:var(--muted);font-size:0.95rem;line-height:1.7;margin-top:16px;font-weight:300;">
+      Prefiero comunicación escrita: WhatsApp, email o LinkedIn. Respondo rápido. Sin llamadas.
+    </p>
+    <div class="contact-links">
+      <a class="contact-link" href="https://wa.me/573225138899" target="_blank">
+        <span class="cl-icon">💬</span>
+        <div>
+          <span class="cl-label">WhatsApp</span>
+          <span class="cl-val">+57 322 513 8899</span>
+        </div>
+      </a>
+      <a class="contact-link" href="mailto:gsordo@gmail.com">
+        <span class="cl-icon">📧</span>
+        <div>
+          <span class="cl-label">Email</span>
+          <span class="cl-val">gsordo@gmail.com</span>
+        </div>
+      </a>
+      <a class="contact-link" href="https://linkedin.com/in/gustavo-gomez" target="_blank">
+        <span class="cl-icon">💼</span>
+        <div>
+          <span class="cl-label">LinkedIn</span>
+          <span class="cl-val">Gustavo Gómez Bonilla</span>
+        </div>
+      </a>
+      <a class="contact-link" href="#" onclick="alert('SECOP II: buscar Gustavo Andrés Gómez Bonilla')">
+        <span class="cl-icon">🏛️</span>
+        <div>
+          <span class="cl-label">Contratación pública</span>
+          <span class="cl-val">SECOP II · RUP</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Gustavo Andrés Gómez Bonilla · Bogotá, Colombia</span>
+  <span style="color:var(--acento);">Ingeniero de Sistemas · Especialista IA</span>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0, my=0, rx=0, ry=0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx-4+'px';
+  cursor.style.top = my-4+'px';
+});
+function animRing() {
+  rx += (mx-rx-18)*0.12;
+  ry += (my-ry-18)*0.12;
+  ring.style.left = rx+'px';
+  ring.style.top = ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button,.servicio-card,.tech-chip,.contact-link,.gov-card').forEach(el => {
+  el.addEventListener('mouseenter', ()=> {
+    cursor.style.transform='scale(2.5)';
+    ring.style.transform='scale(1.5)';
+    ring.style.borderColor='rgba(0,212,255,0.6)';
+  });
+  el.addEventListener('mouseleave', ()=> {
+    cursor.style.transform='scale(1)';
+    ring.style.transform='scale(1)';
+    ring.style.borderColor='rgba(0,212,255,0.4)';
+  });
+});
+
+// REVEAL ON SCROLL
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Animate skill bars
+      e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+        bar.classList.add('animated');
+      });
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(el => observer.observe(el));
+
+// Also observe skill bars within revealed elements
+const skillObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      setTimeout(()=> e.target.classList.add('animated'), 300);
+      skillObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.skill-bar-fill').forEach(b => skillObserver.observe(b));
+
+// NAV scroll effect
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if(window.scrollY > 50) {
+    nav.style.borderBottomColor = 'rgba(0,212,255,0.12)';
+  } else {
+    nav.style.borderBottomColor = 'rgba(0,212,255,0.06)';
+  }
+});
+
+// Counter animation for hero stats
+function animateNum(el, target, suffix='') {
+  let cur = 0; const step = target/60;
+  const t = setInterval(()=> {
+    cur = Math.min(cur+step, target);
+    el.textContent = Math.floor(cur)+(suffix);
+    if(cur>=target) clearInterval(t);
+  }, 20);
+}
+setTimeout(()=> {
+  animateNum(document.querySelectorAll('.hstat-n')[0], 14, '+');
+  animateNum(document.querySelectorAll('.hstat-n')[1], 50, '+');
+  animateNum(document.querySelectorAll('.hstat-n')[2], 5, '');
+}, 800);
+</script>
+</body>
+</html>
